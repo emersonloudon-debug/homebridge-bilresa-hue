@@ -5,8 +5,10 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { HomebridgeAPI } = require('homebridge/lib/api');
-const { User } = require('homebridge/lib/user');
+// Homebridge 2 doesn't export these internals by name, so load them by path.
+const homebridgeDir = path.dirname(require.resolve('homebridge'));
+const { HomebridgeAPI } = require(path.join(homebridgeDir, 'api.js'));
+const { User } = require(path.join(homebridgeDir, 'user.js'));
 const plugin = require('..');
 const { HueClient } = require('../lib/hue');
 const { startFakeBridge } = require('./fake-bridge');
